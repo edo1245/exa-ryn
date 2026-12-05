@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXARYN — Berbagi File</title>
+<style>
+:root{--blue:#1769e0;--blue2:#eaf2ff;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--bg:#f7f9fc;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:650}.primary{background:var(--blue);color:white}.soft{background:var(--blue2);color:var(--blue)}.plain{background:#f1f4f8;color:#334155}.danger{background:#fff0f0;color:#c0392b}.wrap{max-width:1120px;margin:auto;padding:16px}.top{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:1120px;margin:auto;padding:13px 16px;display:flex;align-items:center;gap:14px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--blue);white-space:nowrap}.search{flex:1;min-width:80px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f9fbfe}.topactions{display:flex;gap:8px}.hero{background:linear-gradient(115deg,#eaf2ff,#fff);border:1px solid #dce9ff;border-radius:18px;padding:24px;margin:18px 0}.hero h1{margin:0 0 7px;font-size:27px}.muted{color:var(--muted)}.ad{border:1px dashed #c9d4e3;border-radius:12px;text-align:center;padding:13px;color:#91a0b3;background:#fff;margin:14px 0;font-size:12px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}.tab{background:#fff;color:#536176;border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.filecard{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;transition:.15s}.filecard:hover{transform:translateY(-2px);box-shadow:0 8px 24px #17243a12}.thumb{height:135px;background:#edf3fb;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb .emoji{font-size:42px}.fileinfo{padding:13px}.filetitle{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin-top:6px}.pill{display:inline-block;background:#edf4ff;color:#2864b8;border-radius:30px;padding:4px 8px;font-size:11px;margin-top:8px}.empty{background:#fff;border:1px solid var(--line);padding:35px;text-align:center;border-radius:15px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{border:1px solid #dce3ed;border-radius:10px;padding:12px;width:100%;background:#fff}.field textarea{min-height:85px;resize:vertical}.modal{position:fixed;inset:0;background:#0b193b66;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h2{margin:0}.close{background:#f0f3f8}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.profilehead{display:flex;gap:15px;align-items:center}.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#eaf2ff;display:grid;place-items:center;font-size:25px;color:var(--blue);font-weight:800}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.gallery img{width:100%;height:95px;object-fit:cover;border-radius:9px;cursor:zoom-in}.footer{color:var(--muted);font-size:13px;padding:28px 0;text-align:center}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17243a;color:white;padding:12px 17px;border-radius:12px;z-index:50;display:none;max-width:90%;text-align:center}.small{font-size:12px}.stat{background:#f6f9fd;padding:12px;border-radius:12px;flex:1;text-align:center}.stat b{display:block;font-size:20px}
+@media(max-width:650px){.topin{flex-wrap:wrap}.brand{font-size:21px}.search{order:3;flex-basis:100%}.topactions{margin-left:auto}.hero{padding:18px}.hero h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.fileinfo{padding:10px}.filetitle{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">⬇ EXARYN</div><input id="search" class="search" placeholder="Cari file, aplikasi, game..." oninput="renderFiles()"><div class="topactions"><button class="soft" onclick="openAuth()" id="authBtn">Masuk</button><button class="primary hidden" id="uploadBtn" onclick="openUpload()">＋ Upload</button></div></div></header>
+<main class="wrap"><div class="ad">RUANG IKLAN EXARYN — Tempatkan kode iklan resmi di sini</div>
+<section class="hero"><h1>Temukan dan bagikan file</h1><div class="muted">Aplikasi, game, musik, video, dan berbagai file lainnya.</div><div class="row" style="margin-top:15px"><button class="primary" onclick="openUpload()">Mulai upload</button><button class="soft" onclick="showAbout()">Tentang EXARYN</button></div></section>
+<nav class="tabs" id="tabs"></nav><div class="sectionhead"><h2 id="listTitle" style="margin:0">File terbaru</h2><span class="muted small" id="fileCount"></span></div><section id="fileGrid" class="grid"></section>
+<div class="ad">RUANG IKLAN EXARYN — Iklan harus berasal dari penyedia resmi</div><section id="page" class="hidden"></section>
+<footer class="footer"><b>EXARYN</b><p>Berbagi file dengan lebih mudah.</p><div class="row"><button class="plain" onclick="showAbout()">Tentang</button><button class="plain" onclick="showPrivacy()">Privasi</button><button class="plain" onclick="reportSite()">Laporkan file</button></div><p>Jangan unggah file ilegal, berbahaya, atau melanggar hak cipta.</p></footer></main>
+
+<!-- MODAL AUTH DENGAN 3 PILIHAN -->
+<div class="modal" id="authModal"><div class="dialog">
+  <div class="dialoghead"><h2 id="authTitle">Masuk EXARYN</h2><button class="close" onclick="closeModal('authModal')">✕</button></div>
+  
+  <!-- Opsi Magic Link (Tanpa Password) -->
+  <div id="magicForm">
+    <p class="small muted" style="margin-top:0">Masukkan email kamu. Kami akan mengirimkan link untuk langsung masuk tanpa perlu password.</p>
+    <div class="field"><label>Alamat Email</label><input id="magicEmail" type="email" placeholder="namakamu@gmail.com"></div>
+    <button class="primary" style="width:100%" onclick="loginWithMagicLink()">Kirim Link Login</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('login');return false">Masuk pakai Nametag</a> · 
+      <a href="#" onclick="switchAuth('register');return false">Daftar akun baru</a>
+    </p>
+  </div>
+
+  <!-- Opsi Login Nametag (Lama) -->
+  <div id="loginForm" class="hidden">
+    <div class="field"><label>Nametag</label><input id="loginTag" placeholder="@namakamu" autocomplete="username"></div>
+    <div class="field"><label>Kata sandi</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+    <button class="primary" style="width:100%" onclick="login()">Masuk</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('magic');return false">Login Tanpa Password</a> · 
+      <a href="#" onclick="switchAuth('register');return false">Daftar</a>
+    </p>
+  </div>
+
+  <!-- Opsi Register (Lama) -->
+  <div id="registerForm" class="hidden">
+    <div class="field"><label>Nama</label><input id="regName" maxlength="40" placeholder="Nama tampilan"></div>
+    <div class="field"><label>Nametag unik</label><input id="regTag" maxlength="24" placeholder="@namakamu"></div>
+    <div class="field"><label>Umur</label><input id="regAge" type="number" min="13" max="99" placeholder="Umur"></div>
+    <div class="field"><label>Kata sandi (min. 8 karakter)</label><input id="regPass" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>Foto profil (opsional)</label><input id="regAvatar" type="file" accept="image/png,image/jpeg,image/webp"></div>
+    <button class="primary" style="width:100%" onclick="register()">Buat akun</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('magic');return false">Login Tanpa Password</a> · 
+      <a href="#" onclick="switchAuth('login');return false">Masuk</a>
+    </p>
+  </div>
+</div></div>
+
+<div class="modal" id="uploadModal"><div class="dialog"><div class="dialoghead"><h2>Upload file</h2><button class="close" onclick="closeModal('uploadModal')">✕</button></div><div class="field"><label>Nama file</label><input id="upTitle" maxlength="90" placeholder="Contoh: Paket texture Minecraft"></div><div class="field"><label>Kategori</label><select id="upCategory"><option>Aplikasi</option><option>Game</option><option>Musik</option><option>Video</option><option>Lainnya</option></select></div><div class="field"><label>Deskripsi</label><textarea id="upDesc" maxlength="1200" placeholder="Jelaskan isi file..."></textarea></div><div class="field"><label>File utama (maks. 50 MB)</label><input id="upFile" type="file"></div><div class="field"><label>Foto galeri / sampul (opsional)</label><input id="upGallery" type="file" accept="image/png,image/jpeg,image/webp" multiple></div><p class="small muted">Pratinjau hanya menampilkan foto galeri. Isi ZIP tidak akan dibuka.</p><button class="primary" style="width:100%" onclick="uploadFile()">Upload sekarang</button></div></div>
+<div class="modal" id="detailModal"><div class="dialog"><div class="dialoghead"><h2>Detail file</h2><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailBody"></div></div></div><div class="toast" id="toast"></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL='https://rymhfesdytrmdxpyvakc.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_yeaGVbDkEvJ831Rk_Ch9oQ_mON9kh7i';
+const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const EMAIL_DOMAIN='@exaryn.local';
+const categories=['Semua','Aplikasi','Game','Musik','Video','Lainnya'];
+let activeCategory='Semua',currentUser=null,currentProfile=null,filesCache=[];
+
+const seed=[
+{id:'seed1',title:'ADD ON MINECRAFT 10+ BY EDO',category:'Game',description:'Paket add-on Minecraft. File diunduh melalui MediaFire.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'https://www.mediafire.com/file/e69gne2tn7u09pd/ADD_ON_MINECRAFT_10%252B.zip/file?dkey=f1h01qla5kv&r=1131',gallery:[]},
+{id:'seed2',title:'MEME PACK BY BIGSHOT',category:'Lainnya',description:'Meme pack. Tautan unduhan belum ditambahkan.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'',gallery:[]},
+{id:'seed3',title:'UNTUK BELAJAR',category:'Lainnya',description:'Paket file untuk belajar. File diunduh melalui MediaFire.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'https://www.mediafire.com/file/dd63at5uu5yakyd/untuk_belajar.zip/file?dkey=8w9g2olkurc&r=421',gallery:[]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>$('toast').style.display='none',3500)}
+function modal(id,on=true){$(id).classList.toggle('show',on)}
+window.closeModal=id=>modal(id,false);
+
+function drawTabs(){
+  $('tabs').innerHTML=categories.map(c=>`<button class="tab ${c===activeCategory?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;drawTabs();renderFiles()})
+}
+
+async function loadFiles(){
+  const {data,error}=await sb.from('files')
+    .select('id,title,category,description,storage_path,external_url,gallery,downloads,created_at,owner_id,profiles(display_name,nametag,avatar_url)')
+    .eq('status','approved').order('created_at',{ascending:false}).limit(100);
+  if(error){console.error(error);filesCache=seed;return}
+  const real=(data||[]).map(f=>({...f,author_name:f.profiles?.display_name||'Pengguna',author_tag:f.profiles?.nametag||'@user',author_avatar:f.profiles?.avatar_url||''}));
+  filesCache=[...real,...seed];
+}
+
+function fileImage(f){return f.gallery?.[0]||f.author_avatar||''}
+
+window.renderFiles=()=>{
+  const q=$('search').value.toLowerCase().trim();
+  const arr=filesCache.filter(f=>(activeCategory==='Semua'||f.category===activeCategory)&&(`${f.title} ${f.description} ${f.author_name} ${f.author_tag}`).toLowerCase().includes(q));
+  $('fileCount').textContent=`${arr.length} file`;
+  $('listTitle').textContent=activeCategory==='Semua'?'File terbaru':activeCategory;
+  $('fileGrid').innerHTML=arr.length?arr.map(f=>`<article class="filecard" data-id="${esc(f.id)}"><div class="thumb">${fileImage(f)?`<img src="${esc(fileImage(f))}" alt="">`:`<div class="emoji">${f.category==='Game'?'🎮':f.category==='Aplikasi'?'📱':f.category==='Musik'?'🎵':f.category==='Video'?'🎬':'📁'}</div>`}</div><div class="fileinfo"><div class="filetitle">${esc(f.title)}</div><div class="meta">${esc(f.author_name)} · ${Number(f.downloads||0)} unduhan</div><span class="pill">${esc(f.category)}</span></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Belum ada file pada kategori ini.</div>';
+  $('fileGrid').querySelectorAll('.filecard').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));
+};
+
+window.openAuth=()=>{if(currentUser){showProfile();return}switchAuth('magic');modal('authModal')};
+
+window.switchAuth=mode=>{
+  $('magicForm').classList.toggle('hidden',mode!=='magic');
+  $('loginForm').classList.toggle('hidden',mode!=='login');
+  $('registerForm').classList.toggle('hidden',mode!=='register');
+  $('authTitle').textContent = mode==='magic' ? 'Login Tanpa Password' : mode==='login' ? 'Masuk EXARYN' : 'Daftar EXARYN';
+};
+
+// --- FUNGSI LOGIN MAGIC LINK ---
+window.loginWithMagicLink = async () => {
+  const email = $('magicEmail').value.trim();
+  if(!email || !email.includes('@')) { toast('Masukkan alamat email yang valid.'); return; }
+  
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = 'Mengirim...'; btn.disabled = true;
+
+  const { error } = await sb.auth.signInWithOtp({
+    email: email,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  
+  btn.textContent = originalText; btn.disabled = false;
+
+  if (error) {
+    toast('Gagal: ' + error.message);
+  } else {
+    toast('Link login telah dikirim! Silakan cek kotak masuk / folder spam email kamu.');
+    modal('authModal', false);
+  }
+};
+
+window.register=async()=>{
+  const name=$('regName').value.trim();
+  const tag=$('regTag').value.trim().replace(/^@/,'').toLowerCase();
+  const age=Number($('regAge').value);
+  const password=$('regPass').value;
+  const avatar=$('regAvatar').files[0];
+  if(name.length<2||!/^[a-z0-9_]{3,24}$/.test(tag)||!Number.isInteger(age)||age<13||age>99||password.length<8){
+    toast('Periksa nama, nametag, umur, dan kata sandi.');return;
+  }
+  if(avatar&&(!avatar.type.startsWith('image/')||avatar.size>3*1024*1024)){toast('Foto harus gambar ≤ 3 MB.');return}
+  try{
+    const {data,error}=await sb.auth.signUp({
+      email:`${tag}${EMAIL_DOMAIN}`,
+      password,
+      options:{data:{display_name:name,nametag:tag,age}}
+    });
+    if(error)throw new Error(error.message);
+    if(!data.session){
+      toast('Gagal mendaftar. Pastikan pengaturan "Confirm email" di Supabase sudah OFF.');
+      return;
+    }
+    await sb.auth.setSession(data.session);
+    await syncUser();
+    if(avatar&&currentUser){
+      const path=`${currentUser.id}/avatar-${Date.now()}.${avatar.name.split('.').pop()}`;
+      const up=await sb.storage.from('exaryn-files').upload(path,avatar,{upsert:true});
+      if(!up.error){
+        const pub=sb.storage.from('exaryn-files').getPublicUrl(path).data.publicUrl;
+        await sb.from('profiles').update({avatar_url:pub}).eq('id',currentUser.id);
+        await syncUser();
+      }
+    }
+    modal('authModal',false);toast('Akun dibuat. Selamat datang!');
+    await refresh();
+  }catch(e){toast(e.message||'Pendaftaran gagal.')}
+};
+
+window.login=async()=>{
+  const tag=$('loginTag').value.trim().replace(/^@/,'').toLowerCase();
+  const password=$('loginPass').value;
+  if(!tag||!password){toast('Isi nametag dan kata sandi.');return}
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email:`${tag}${EMAIL_DOMAIN}`,password});
+    if(error)throw new Error(error.message.includes('Invalid')?'Nametag atau kata sandi salah.':error.message);
+    await sb.auth.setSession(data.session);
+    await syncUser();
+    modal('authModal',false);toast('Berhasil masuk.');
+    await refresh();
+  }catch(e){toast(e.message||'Login gagal.')}
+};
+
+async function syncUser(){
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  if(user){
+    const {data}=await sb.from('profiles').select('id,display_name,nametag,avatar_url').eq('id',user.id).maybeSingle();
+    currentProfile=data;
+  }else currentProfile=null;
+}
+
+async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=null;updateHeader();toast('Berhasil keluar.');await refresh()}
+window.logout=logout;
+
+function updateHeader(){
+  $('authBtn').textContent=currentUser?(currentProfile?.nametag||currentUser.email?.split('@')[0]||'Profil'):'Masuk';
+  $('uploadBtn').classList.toggle('hidden',!currentUser);
+}
+window.openUpload=()=>{if(!currentUser){window.openAuth();toast('Masuk dulu untuk upload.');return}modal('uploadModal')};
+
+window.uploadFile=async()=>{
+  if(!currentUser){window.openAuth();return}
+  const title=$('upTitle').value.trim();
+  const category=$('upCategory').value;
+  const desc=$('upDesc').value.trim();
+  const file=$('upFile').files[0];
+  const pics=[...$('upGallery').files];
+  if(!title||!file){toast('Isi nama file dan pilih file utama.');return}
+  if(file.size>50*1024*1024){toast('Ukuran file maksimal 50 MB.');return}
+  if(pics.length>8||pics.some(p=>!p.type.startsWith('image/')||p.size>3*1024*1024)){toast('Galeri maks 8 gambar, masing-masing 3 MB.');return}
+  try{
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const path=`${currentUser.id}/${crypto.randomUUID()}-${safe}`;
+    const up=await sb.storage.from('exaryn-files').upload(path,file,{upsert:false});
+    if(up.error)throw up.error;
+    const gallery=[];
+    for(const p of pics){
+      const pp=`${currentUser.id}/gallery-${crypto.randomUUID()}-${p.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const u=await sb.storage.from('exaryn-files').upload(pp,p);
+      if(u.error)throw u.error;
+      gallery.push(sb.storage.from('exaryn-files').getPublicUrl(pp).data.publicUrl);
+    }
+    const {error}=await sb.from('files').insert({owner_id:currentUser.id,title,category,description:desc,storage_path:path,gallery,status:'pending'});
+    if(error)throw error;
+    modal('uploadModal',false);
+    toast('Upload terkirim dan menunggu moderasi.');
+    ['upTitle','upDesc','upFile','upGallery'].forEach(id=>$(id).value='');
+    await refresh();
+  }catch(e){toast(e.message||'Upload gagal.')}
+};
+
+window.openDetail=async(id)=>{
+  const f=filesCache.find(x=>x.id===id);if(!f)return;
+  const pics=f.gallery||[];
+  const isMine=currentUser&&f.owner_id===currentUser.id;
+  const ownerBtn=isMine?`<button class="danger" onclick="deleteOwnFile('${esc(f.id)}')">Hapus file</button>`:'';
+  l
