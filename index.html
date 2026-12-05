@@ -1,647 +1,339 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edo Store Website — Jasa Bikin Website 100% Gratis</title>
-<meta name="description" content="Jasa pembuatan website profesional. 100% GRATIS. Revisi 2x. Update website hanya Rp 10.000. Order via WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXARYN — Berbagi File</title>
 <style>
-:root{
-  --bg:#070a12;--card:rgba(255,255,255,.045);--border:rgba(255,255,255,.09);
-  --text:#e9eefb;--muted:#93a1bd;--grad:linear-gradient(135deg,#6366f1,#22d3ee);
-  --radius:18px;--shadow:0 20px 50px -20px rgba(0,0,0,.8);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:radial-gradient(700px 500px at 12% -5%,rgba(99,102,241,.22),transparent 60%),
-  radial-gradient(700px 500px at 88% 8%,rgba(34,211,238,.16),transparent 60%),
-  radial-gradient(800px 600px at 50% 110%,rgba(168,85,247,.14),transparent 60%)}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
-.wrap{width:min(1180px,92%);margin-inline:auto}
-
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.6rem;
-  border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;
-  transition:.25s;font-family:inherit;white-space:nowrap}
-.btn-primary{background:var(--grad);color:#050813;box-shadow:0 12px 30px -10px rgba(99,102,241,.85)}
-.btn-primary:hover{transform:translateY(-3px)}
-.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--text)}
-.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
-.btn-wa{background:#25D366;color:#04220f;box-shadow:0 12px 30px -12px rgba(37,211,102,.9)}
-.btn-wa:hover{transform:translateY(-3px);background:#2ee874}
-
-/* NAV */
-header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s}
-header.scrolled{background:rgba(7,10,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 0;transition:.35s}
-header.scrolled .nav{padding:.7rem 0}
-.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.1rem}
-.logo-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-  background:var(--grad);color:#050813;font-weight:800;font-size:1.1rem}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-links{display:flex;align-items:center;gap:2rem}
-.nav-links a{font-size:.93rem;font-weight:500;color:var(--muted);transition:.2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{display:flex;align-items:center;gap:.7rem}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
-.burger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
-.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger.active span:nth-child(2){opacity:0}
-.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mobile-menu{display:none;flex-direction:column;gap:.35rem;padding:1rem 0 1.5rem;
-  border-top:1px solid var(--border);background:rgba(7,10,18,.96);backdrop-filter:blur(18px)}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:.8rem .4rem;font-weight:600;color:var(--muted);border-radius:10px}
-.mobile-menu a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.mobile-menu .btn{margin-top:.6rem}
-
-/* HERO */
-.hero{padding:10rem 0 5rem}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3.5rem;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;
-  font-size:.8rem;font-weight:600;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);
-  color:#a5f3fc;margin-bottom:1.4rem}
-.dot{width:8px;height:8px;border-radius:50%;background:#22d3ee;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
-.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;font-weight:800;letter-spacing:-.035em;margin-bottom:1.2rem}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{color:var(--muted);font-size:1.06rem;max-width:540px;margin-bottom:2rem}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.4rem}
-.hero-stats{display:flex;flex-wrap:wrap;gap:2.4rem}
-.stat b{display:block;font-size:1.55rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:.82rem;color:var(--muted)}
-.hero-visual{position:relative}
-.mockup{border-radius:22px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow);
-  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.mock-bar{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;border-bottom:1px solid var(--border);background:rgba(0,0,0,.25)}
-.mock-bar i{width:10px;height:10px;border-radius:50%;display:block}
-.mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
-.mock-bar span{margin-left:auto;font-size:.68rem;color:var(--muted)}
-.mock-body{padding:1.4rem}
-.sk{height:11px;border-radius:6px;background:rgba(255,255,255,.1);margin-bottom:.7rem}
-.sk.w40{width:40%}.sk.w70{width:70%}.sk.w90{width:90%}.sk.w55{width:55%}
-.sk.grad{background:var(--grad);height:16px;width:52%;margin-bottom:1.1rem}
-.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.2rem}
-.mock-cards div{height:58px;border-radius:10px;background:linear-gradient(145deg,rgba(99,102,241,.35),rgba(34,211,238,.18));border:1px solid rgba(255,255,255,.09)}
-.float-chip{position:absolute;padding:.7rem 1rem;border-radius:14px;font-size:.78rem;font-weight:700;
-  background:rgba(13,19,34,.92);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:center;gap:.5rem}
-.float-chip.one{top:-16px;right:-10px;animation:float 5s ease-in-out infinite .4s}
-.float-chip.two{bottom:-18px;left:-14px;animation:float 7s ease-in-out infinite .8s}
-.float-chip .ok{color:#25D366}
-
-/* SECTION */
-section{padding:5.5rem 0;position:relative}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 3.2rem}
-.sec-tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8ab4ff;margin-bottom:.85rem}
-.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:.9rem}
-.sec-head p{color:var(--muted);font-size:1rem}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.9rem 1.6rem;transition:.35s}
-.card:hover{transform:translateY(-7px);background:rgba(255,255,255,.075);box-shadow:var(--shadow);border-color:rgba(99,102,241,.5)}
-.icon-box{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(145deg,rgba(99,102,241,.22),rgba(34,211,238,.12));
-  border:1px solid rgba(99,102,241,.3);margin-bottom:1.15rem;font-size:1.45rem}
-.card h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
-.card p{color:var(--muted);font-size:.92rem}
-
-/* PRICING */
-.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:stretch}
-.plan{background:linear-gradient(170deg,rgba(34,211,238,.1),rgba(99,102,241,.05));
-  border:1px solid rgba(34,211,238,.35);border-radius:22px;padding:2.2rem 1.8rem;
-  display:flex;flex-direction:column;transition:.35s;position:relative}
-.plan:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.6);box-shadow:0 24px 60px -28px rgba(34,211,238,.7)}
-.plan.popular{background:linear-gradient(170deg,rgba(99,102,241,.2),rgba(34,211,238,.1));border-color:rgba(99,102,241,.6);box-shadow:0 24px 60px -28px rgba(99,102,241,.9)}
-.free-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-  background:#22d3ee;color:#050813;font-size:.7rem;font-weight:800;letter-spacing:.1em;
-  text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap}
-.pop-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-  background:var(--grad);color:#050813;font-size:.7rem;font-weight:800;letter-spacing:.1em;
-  text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap}
-.plan h3{font-size:1.05rem;font-weight:700;color:#b9c6e4;margin-bottom:.4rem}
-.price{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.2rem;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.price small{font-size:.85rem;font-weight:600;color:var(--muted);-webkit-text-fill-color:var(--muted)}
-.plan .desc{font-size:.85rem;color:var(--muted);margin-bottom:1.4rem}
-.feat{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem;flex:1}
-.feat li{display:flex;gap:.6rem;font-size:.89rem;color:#c3cee4;align-items:flex-start}
-.feat li::before{content:"✓";color:#22d3ee;font-weight:800;font-size:.82rem;flex-shrink:0;
-  width:19px;height:19px;border-radius:50%;background:rgba(34,211,238,.14);
-  display:grid;place-items:center;margin-top:.15rem}
-.feat li.update{color:#a5f3fc;font-weight:600}
-.feat li.update::before{content:"🔄";color:#22d3ee;background:rgba(34,211,238,.2);font-size:.75rem}
-.plan .btn{width:100%}
-
-/* STEPS */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
-.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.9rem 1.5rem;transition:.3s}
-.step:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.4)}
-.step-num{font-size:2.6rem;font-weight:800;line-height:1;background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.7rem;display:block}
-.step h3{font-size:1.02rem;font-weight:700;margin-bottom:.45rem}
-.step p{font-size:.88rem;color:var(--muted)}
-
-/* WHY */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
-.why{display:flex;gap:1rem;padding:1.5rem;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);transition:.3s}
-.why:hover{background:rgba(255,255,255,.075);transform:translateY(-5px)}
-.why .ico{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(145deg,rgba(99,102,241,.25),rgba(34,211,238,.12));
-  border:1px solid rgba(99,102,241,.3);font-size:1.2rem}
-.why h3{font-size:.98rem;font-weight:700;margin-bottom:.3rem}
-.why p{font-size:.86rem;color:var(--muted)}
-
-/* PORTFOLIO */
-.folio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
-.folio-item{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:.35s;background:var(--card)}
-.folio-item:hover{transform:translateY(-7px);border-color:rgba(99,102,241,.5);box-shadow:var(--shadow)}
-.folio-thumb{height:170px;display:grid;place-items:center;font-size:2.6rem}
-.f1{background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
-.f2{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
-.f3{background:linear-gradient(135deg,#7c3aed,#db2777)}
-.f4{background:linear-gradient(135deg,#0f766e,#22d3ee)}
-.f5{background:linear-gradient(135deg,#b45309,#f59e0b)}
-.f6{background:linear-gradient(135deg,#1e3a8a,#6366f1)}
-.folio-info{padding:1.15rem 1.3rem}
-.folio-info span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8ab4ff}
-.folio-info h3{font-size:1rem;font-weight:700;margin-top:.25rem}
-
-/* TESTIMONIAL */
-.tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
-.tst{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem 1.6rem;transition:.3s}
-.tst:hover{background:rgba(255,255,255,.075);transform:translateY(-5px)}
-.stars{color:#fbbf24;font-size:.95rem;letter-spacing:.15em;margin-bottom:.85rem}
-.tst p{font-size:.93rem;color:#c3cee4;margin-bottom:1.2rem;font-style:italic}
-.who{display:flex;align-items:center;gap:.75rem}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  font-weight:800;font-size:.92rem;color:#050813;background:var(--grad);flex-shrink:0}
-.who b{display:block;font-size:.9rem}
-.who small{color:var(--muted);font-size:.78rem}
-
-/* FAQ */
-.faq-list{max-width:800px;margin-inline:auto;display:flex;flex-direction:column;gap:.85rem}
-.faq{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s}
-.faq.open{border-color:rgba(99,102,241,.5);background:rgba(99,102,241,.07)}
-.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:1.15rem 1.4rem;background:none;border:0;color:var(--text);font-family:inherit;
-  font-size:.96rem;font-weight:600;text-align:left;cursor:pointer}
-.faq-q i{font-style:normal;font-size:1.3rem;color:#22d3ee;transition:.3s;line-height:1}
-.faq.open .faq-q i{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 1.4rem 1.25rem;font-size:.9rem;color:var(--muted)}
-
-/* CTA */
-.cta-box{border-radius:26px;padding:3.2rem 2rem;text-align:center;position:relative;overflow:hidden;
-  background:linear-gradient(150deg,rgba(99,102,241,.22),rgba(34,211,238,.1));
-  border:1px solid rgba(99,102,241,.4);box-shadow:0 30px 70px -35px rgba(99,102,241,.9)}
-.cta-box h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.8rem;position:relative}
-.cta-box p{color:#bcc8e2;max-width:560px;margin:0 auto 2rem;position:relative}
-.cta-box .btn{position:relative}
-
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:3.5rem;align-items:start}
-.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem}
-.info-row{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--border)}
-.info-row:last-child{border-bottom:0;padding-bottom:0}
-.info-row:first-child{padding-top:0}
-.info-row .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
-  background:linear-gradient(145deg,rgba(99,102,241,.25),rgba(34,211,238,.12));
-  border:1px solid rgba(99,102,241,.3);font-size:1.15rem}
-.info-row b{display:block;font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.info-row span{font-size:.97rem;font-weight:600}
-.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem}
-.field{margin-bottom:1.05rem}
-.field label{display:block;font-size:.82rem;font-weight:700;color:#b9c6e4;margin-bottom:.45rem}
-.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border-radius:12px;font-family:inherit;
-  font-size:.93rem;background:rgba(255,255,255,.045);border:1px solid var(--border);color:var(--text);transition:.25s;outline:none}
-.field textarea{resize:vertical;min-height:96px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#6366f1;background:rgba(99,102,241,.09);box-shadow:0 0 0 3px rgba(99,102,241,.16)}
-.field select option{background:#0d1322;color:var(--text)}
-.field input::placeholder,.field textarea::placeholder{color:#5b6884}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:3.2rem 0 2rem;margin-top:2rem}
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
-.foot-grid p{color:var(--muted);font-size:.9rem;margin-top:.9rem;max-width:320px}
-.foot-grid h4{font-size:.85rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8ab4ff;margin-bottom:1rem}
-.foot-grid ul{display:flex;flex-direction:column;gap:.65rem}
-.foot-grid ul a{color:var(--muted);font-size:.9rem;transition:.2s}
-.foot-grid ul a:hover{color:var(--text);padding-left:4px}
-.foot-bottom{border-top:1px solid var(--border);padding-top:1.6rem;display:flex;justify-content:space-between;
-  align-items:center;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
-.foot-bottom b{color:#a5b4fc}
-
-/* FAB */
-.fab{position:fixed;bottom:22px;right:22px;z-index:99;width:58px;height:58px;border-radius:50%;
-  display:grid;place-items:center;background:#25D366;color:#fff;font-size:1.55rem;
-  box-shadow:0 14px 34px -10px rgba(37,211,102,.95);transition:.3s}
-.fab:hover{transform:scale(1.1)}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.22,1,.36,1)}
-.reveal.show{opacity:1;transform:none}
-
-/* RESPONSIVE */
-@media(max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:3rem}
-  .hero{padding:8.5rem 0 4rem}
-  .hero-visual{max-width:460px;margin-inline:auto;width:100%}
-  .contact-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .foot-grid>div:first-child{grid-column:1/-1}
-}
-@media(max-width:820px){
-  .nav-links,.nav-cta .btn-ghost{display:none}
-  .burger{display:flex}
-  .nav-cta .btn{padding:.7rem 1.15rem;font-size:.86rem}
-}
-@media(max-width:560px){
-  section{padding:4rem 0}
-  .hero{padding:7.5rem 0 3.5rem}
-  .hero-stats{gap:1.6rem}
-  .stat b{font-size:1.3rem}
-  .cta-box{padding:2.4rem 1.3rem}
-  .foot-grid{grid-template-columns:1fr;gap:2rem}
-  .foot-bottom{justify-content:center;text-align:center}
-  .fab{width:52px;height:52px;font-size:1.4rem;bottom:16px;right:16px}
-}
+:root{--blue:#1769e0;--blue2:#eaf2ff;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--bg:#f7f9fc;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:650}.primary{background:var(--blue);color:white}.soft{background:var(--blue2);color:var(--blue)}.plain{background:#f1f4f8;color:#334155}.danger{background:#fff0f0;color:#c0392b}.wrap{max-width:1120px;margin:auto;padding:16px}.top{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:1120px;margin:auto;padding:13px 16px;display:flex;align-items:center;gap:14px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--blue);white-space:nowrap}.search{flex:1;min-width:80px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f9fbfe}.topactions{display:flex;gap:8px}.hero{background:linear-gradient(115deg,#eaf2ff,#fff);border:1px solid #dce9ff;border-radius:18px;padding:24px;margin:18px 0}.hero h1{margin:0 0 7px;font-size:27px}.muted{color:var(--muted)}.ad{border:1px dashed #c9d4e3;border-radius:12px;text-align:center;padding:13px;color:#91a0b3;background:#fff;margin:14px 0;font-size:12px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}.tab{background:#fff;color:#536176;border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.filecard{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;transition:.15s}.filecard:hover{transform:translateY(-2px);box-shadow:0 8px 24px #17243a12}.thumb{height:135px;background:#edf3fb;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb .emoji{font-size:42px}.fileinfo{padding:13px}.filetitle{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin-top:6px}.pill{display:inline-block;background:#edf4ff;color:#2864b8;border-radius:30px;padding:4px 8px;font-size:11px;margin-top:8px}.empty{background:#fff;border:1px solid var(--line);padding:35px;text-align:center;border-radius:15px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{border:1px solid #dce3ed;border-radius:10px;padding:12px;width:100%;background:#fff}.field textarea{min-height:85px;resize:vertical}.modal{position:fixed;inset:0;background:#0b193b66;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h2{margin:0}.close{background:#f0f3f8}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.profilehead{display:flex;gap:15px;align-items:center}.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#eaf2ff;display:grid;place-items:center;font-size:25px;color:var(--blue);font-weight:800}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.gallery img{width:100%;height:95px;object-fit:cover;border-radius:9px;cursor:zoom-in}.footer{color:var(--muted);font-size:13px;padding:28px 0;text-align:center}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17243a;color:white;padding:12px 17px;border-radius:12px;z-index:50;display:none;max-width:90%;text-align:center}.small{font-size:12px}.stat{background:#f6f9fd;padding:12px;border-radius:12px;flex:1;text-align:center}.stat b{display:block;font-size:20px}
+@media(max-width:650px){.topin{flex-wrap:wrap}.brand{font-size:21px}.search{order:3;flex-basis:100%}.topactions{margin-left:auto}.hero{padding:18px}.hero h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.fileinfo{padding:10px}.filetitle{font-size:13px}}
 </style>
 </head>
 <body>
+<header class="top"><div class="topin"><div class="brand">⬇ EXARYN</div><input id="search" class="search" placeholder="Cari file, aplikasi, game..." oninput="renderFiles()"><div class="topactions"><button class="soft" onclick="openAuth()" id="authBtn">Masuk</button><button class="primary hidden" id="uploadBtn" onclick="openUpload()">＋ Upload</button></div></div></header>
+<main class="wrap"><div class="ad">RUANG IKLAN EXARYN — Tempatkan kode iklan resmi di sini</div>
+<section class="hero"><h1>Temukan dan bagikan file</h1><div class="muted">Aplikasi, game, musik, video, dan berbagai file lainnya.</div><div class="row" style="margin-top:15px"><button class="primary" onclick="openUpload()">Mulai upload</button><button class="soft" onclick="showAbout()">Tentang EXARYN</button></div></section>
+<nav class="tabs" id="tabs"></nav><div class="sectionhead"><h2 id="listTitle" style="margin:0">File terbaru</h2><span class="muted small" id="fileCount"></span></div><section id="fileGrid" class="grid"></section>
+<div class="ad">RUANG IKLAN EXARYN — Iklan harus berasal dari penyedia resmi</div><section id="page" class="hidden"></section>
+<footer class="footer"><b>EXARYN</b><p>Berbagi file dengan lebih mudah.</p><div class="row"><button class="plain" onclick="showAbout()">Tentang</button><button class="plain" onclick="showPrivacy()">Privasi</button><button class="plain" onclick="reportSite()">Laporkan file</button></div><p>Jangan unggah file ilegal, berbahaya, atau melanggar hak cipta.</p></footer></main>
 
-<!-- NAVBAR -->
-<header id="header">
-  <div class="wrap">
-    <nav class="nav">
-      <a href="#home" class="logo"><div class="logo-mark">E</div><div>Edo <span>Store</span> Website</div></a>
-      <ul class="nav-links">
-        <li><a href="#layanan">Layanan</a></li>
-        <li><a href="#harga">Paket</a></li>
-        <li><a href="#portofolio">Portofolio</a></li>
-        <li><a href="#proses">Proses</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="#kontak" class="btn btn-ghost">Konsultasi</a>
-        <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20website%20GRATIS." target="_blank" class="btn btn-primary">Order Gratis</a>
-        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-      </div>
-    </nav>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#layanan">Layanan</a>
-      <a href="#harga">Paket</a>
-      <a href="#portofolio">Portofolio</a>
-      <a href="#proses">Proses</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20website%20GRATIS." target="_blank" class="btn btn-wa">💬 Order via WhatsApp</a>
-    </div>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="reveal">
-        <div class="badge"><span class="dot"></span> 100% GRATIS — Revisi 2× — Update Rp 10.000</div>
-        <h1>Jasa Bikin Website <em>Profesional</em>, 100% Gratis</h1>
-        <p class="lead">Edo Store Website membantu bisnis, UMKM, sekolah, dan personal punya website modern yang cepat, mobile-friendly, dan siap mendatangkan pelanggan. Semua paket gratis, revisi 2×, dan update konten hanya Rp 10.000.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20website%20GRATIS." target="_blank" class="btn btn-wa">💬 Order Gratis Sekarang</a>
-          <a href="#harga" class="btn btn-ghost">Lihat Paket Gratis</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><b>Rp 0</b><span>Biaya Pembuatan</span></div>
-          <div class="stat"><b>Revisi 2×</b><span>Garansi</span></div>
-          <div class="stat"><b>Rp 10rb</b><span>Update Website</span></div>
-        </div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="mockup">
-          <div class="mock-bar"><i></i><i></i><i></i><span>edostore.web.id</span></div>
-          <div class="mock-body">
-            <div class="sk grad"></div>
-            <div class="sk w90"></div>
-            <div class="sk w70"></div>
-            <div class="mock-cards"><div></div><div></div><div></div></div>
-            <div style="margin-top:1.2rem"><div class="sk w55"></div><div class="sk w40"></div></div>
-          </div>
-        </div>
-        <div class="float-chip one">⚡ Loading &lt; 2s</div>
-        <div class="float-chip two"><span class="ok">●</span> 100% Gratis</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LAYANAN -->
-<section id="layanan">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Layanan Kami</span>
-      <h2>Website Sesuai Kebutuhan Bisnis Kamu</h2>
-      <p>Dari landing page simpel sampai sistem web custom — semua dikerjakan rapi, responsif, dan optimal. Dan semuanya GRATIS.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal"><div class="icon-box">🏢</div><h3>Website Company Profile</h3><p>Profil perusahaan/UMKM yang profesional untuk membangun kepercayaan calon klien.</p></div>
-      <div class="card reveal"><div class="icon-box">🛒</div><h3>Toko Online / E-Commerce</h3><p>Katalog produk, keranjang, checkout, dan integrasi pembayaran otomatis.</p></div>
-      <div class="card reveal"><div class="icon-box">🚀</div><h3>Landing Page Penjualan</h3><p>Halaman fokus konversi untuk iklan, produk digital, atau launching bisnis.</p></div>
-      <div class="card reveal"><div class="icon-box">🎓</div><h3>Website Sekolah &amp; Organisasi</h3><p>Informasi, berita, galeri, dan profil lembaga dengan pengelolaan mudah.</p></div>
-      <div class="card reveal"><div class="icon-box">⚙️</div><h3>Custom Web App</h3><p>Sistem kasir, absensi, booking, dashboard admin — dibuat sesuai alur kerja kamu.</p></div>
-      <div class="card reveal"><div class="icon-box">🛠️</div><h3>Maintenance &amp; SEO</h3><p>Perawatan rutin, update konten, backup, dan optimasi agar mudah ditemukan di Google.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PAKET GRATIS -->
-<section id="harga">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Paket Gratis</span>
-      <h2>Semua Paket <span class="grad-text">100% Gratis</span></h2>
-      <p>Pilih paket sesuai kebutuhan. Semua gratis, revisi 2×, dan update website hanya Rp 10.000.</p>
-    </div>
-    <div class="pricing">
-      <div class="plan reveal">
-        <span class="free-tag">Gratis</span>
-        <h3>Landing Page</h3>
-        <div class="price">Rp 0<small> / selamanya</small></div>
-        <p class="desc">Cocok untuk personal yang baru mulai online.</p>
-        <ul class="feat">
-          <li>1 Halaman Landing Page</li>
-          <li>Desain modern &amp; responsif</li>
-          <li>Tombol WhatsApp langsung</li>
-          <li>Subdomain gratis</li>
-          <li>Revisi 2×</li>
-          <li class="update">Update website: Rp 10.000</li>
-        </ul>
-        <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20PAKET%20GRATIS%20-%20Landing%20Page." target="_blank" class="btn btn-wa">Order Gratis</a>
-      </div>
-      <div class="plan popular reveal">
-        <span class="pop-tag">Paling Populer</span>
-        <h3>Company Profile</h3>
-        <div class="price">Rp 0<small> / selamanya</small></div>
-        <p class="desc">Paling pas untuk bisnis yang ingin tampil serius.</p>
-        <ul class="feat">
-          <li>Hingga 6 Halaman</li>
-          <li>Desain custom premium</li>
-          <li>Domain &amp; hosting gratis</li>
-          <li>SEO dasar (Google ready)</li>
-          <li>Form kontak + WhatsApp</li>
-          <li>Galeri &amp; halaman blog</li>
-          <li>Revisi 2×</li>
-          <li class="update">Update website: Rp 10.000</li>
-        </ul>
-        <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20PAKET%20GRATIS%20-%20Company%20Profile." target="_blank" class="btn btn-primary">Order Gratis</a>
-      </div>
-      <div class="plan reveal">
-        <span class="free-tag">Gratis</span>
-        <h3>Toko Online</h3>
-        <div class="price">Rp 0<small> / selamanya</small></div>
-        <p class="desc">Solusi lengkap untuk toko online &amp; sistem web custom.</p>
-        <ul class="feat">
-          <li>Halaman tidak terbatas</li>
-          <li>Toko online + keranjang</li>
-          <li>Dashboard admin</li>
-          <li>Integrasi pembayaran</li>
-          <li>Domain &amp; hosting gratis</li>
-          <li>SEO + Google Analytics</li>
-          <li>Revisi 2×</li>
-          <li class="update">Update website: Rp 10.000</li>
-        </ul>
-        <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20PAKET%20GRATIS%20-%20Toko%20Online." target="_blank" class="btn btn-wa">Order Gratis</a>
-      </div>
-    </div>
-    <p style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:1.8rem" class="reveal">
-      💡 Semua paket gratis + revisi 2×. Update konten website dikenakan biaya <strong style="color:#a5f3fc">Rp 10.000</strong> per update.
+<!-- MODAL AUTH DENGAN 3 PILIHAN -->
+<div class="modal" id="authModal"><div class="dialog">
+  <div class="dialoghead"><h2 id="authTitle">Masuk EXARYN</h2><button class="close" onclick="closeModal('authModal')">✕</button></div>
+  
+  <!-- Opsi Magic Link (Tanpa Password) -->
+  <div id="magicForm">
+    <p class="small muted" style="margin-top:0">Masukkan email kamu. Kami akan mengirimkan link untuk langsung masuk tanpa perlu password.</p>
+    <div class="field"><label>Alamat Email</label><input id="magicEmail" type="email" placeholder="namakamu@gmail.com"></div>
+    <button class="primary" style="width:100%" onclick="loginWithMagicLink()">Kirim Link Login</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('login');return false">Masuk pakai Nametag</a> · 
+      <a href="#" onclick="switchAuth('register');return false">Daftar akun baru</a>
     </p>
   </div>
-</section>
 
-<!-- PROSES -->
-<section id="proses">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Cara Order</span>
-      <h2>Prosesnya Simpel, Cuma 4 Langkah</h2>
-      <p>Kamu cukup chat, cerita kebutuhan, sisanya kami kerjakan. Gratis.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="step-num">01</span><h3>Konsultasi Gratis</h3><p>Chat via WhatsApp, ceritakan jenis website &amp; kebutuhan bisnis kamu.</p></div>
-      <div class="step reveal"><span class="step-num">02</span><h3>Pilih Paket</h3><p>Pilih paket yang sesuai — semua paket gratis, tanpa biaya apapun.</p></div>
-      <div class="step reveal"><span class="step-num">03</span><h3>Proses Desain</h3><p>Kami buat desain &amp; kamu review. Revisi 2× sampai sesuai keinginan.</p></div>
-      <div class="step reveal"><span class="step-num">04</span><h3>Website Live!</h3><p>Website online, domain/subdomain aktif, plus panduan pengelolaan.</p></div>
-    </div>
+  <!-- Opsi Login Nametag (Lama) -->
+  <div id="loginForm" class="hidden">
+    <div class="field"><label>Nametag</label><input id="loginTag" placeholder="@namakamu" autocomplete="username"></div>
+    <div class="field"><label>Kata sandi</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+    <button class="primary" style="width:100%" onclick="login()">Masuk</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('magic');return false">Login Tanpa Password</a> · 
+      <a href="#" onclick="switchAuth('register');return false">Daftar</a>
+    </p>
   </div>
-</section>
 
-<!-- KENAPA KAMI -->
-<section id="kenapa">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Kenapa Edo Store?</span>
-      <h2>Alasan Klien Percaya Kami</h2>
-      <p>Bukan cuma jual website — kami bantu kamu tumbuh secara online, tanpa biaya.</p>
-    </div>
-    <div class="why-grid">
-      <div class="why reveal"><div class="ico">🎁</div><div><h3>100% Gratis</h3><p>Semua paket gratis, tanpa biaya tersembunyi.</p></div></div>
-      <div class="why reveal"><div class="ico">🔄</div><div><h3>Revisi 2×</h3><p>Dua kali revisi gratis sampai hasil sesuai.</p></div></div>
-      <div class="why reveal"><div class="ico">💰</div><div><h3>Update Rp 10.000</h3><p>Update konten setelah website jadi hanya Rp 10.000.</p></div></div>
-      <div class="why reveal"><div class="ico">📱</div><div><h3>Mobile Friendly</h3><p>Tampil sempurna di HP, tablet, dan desktop.</p></div></div>
-      <div class="why reveal"><div class="ico">🔍</div><div><h3>SEO Friendly</h3><p>Struktur rapi agar mudah ditemukan di Google.</p></div></div>
-      <div class="why reveal"><div class="ico">🤝</div><div><h3>Support After Sales</h3><p>Dibantu setelah website live, bukan lepas tangan.</p></div></div>
-    </div>
+  <!-- Opsi Register (Lama) -->
+  <div id="registerForm" class="hidden">
+    <div class="field"><label>Nama</label><input id="regName" maxlength="40" placeholder="Nama tampilan"></div>
+    <div class="field"><label>Nametag unik</label><input id="regTag" maxlength="24" placeholder="@namakamu"></div>
+    <div class="field"><label>Umur</label><input id="regAge" type="number" min="13" max="99" placeholder="Umur"></div>
+    <div class="field"><label>Kata sandi (min. 8 karakter)</label><input id="regPass" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>Foto profil (opsional)</label><input id="regAvatar" type="file" accept="image/png,image/jpeg,image/webp"></div>
+    <button class="primary" style="width:100%" onclick="register()">Buat akun</button>
+    <p class="small muted" style="text-align:center;margin-top:15px">
+      <a href="#" onclick="switchAuth('magic');return false">Login Tanpa Password</a> · 
+      <a href="#" onclick="switchAuth('login');return false">Masuk</a>
+    </p>
   </div>
-</section>
+</div></div>
 
-<!-- PORTFOLIO -->
-<section id="portofolio">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Portofolio</span>
-      <h2>Beberapa Project yang Pernah Dikerjakan</h2>
-      <p>Berbagai jenis website dari beragam industri — semua gratis.</p>
-    </div>
-    <div class="folio">
-      <div class="folio-item reveal"><div class="folio-thumb f1">🏢</div><div class="folio-info"><span>Company Profile</span><h3>PT Maju Bersama</h3></div></div>
-      <div class="folio-item reveal"><div class="folio-thumb f2">🛍️</div><div class="folio-info"><span>Toko Online</span><h3>Hijab Store Bandung</h3></div></div>
-      <div class="folio-item reveal"><div class="folio-thumb f3">☕</div><div class="folio-info"><span>Landing Page</span><h3>Kopi Senja Coffee</h3></div></div>
-      <div class="folio-item reveal"><div class="folio-thumb f4">🎓</div><div class="folio-info"><span>Sekolah</span><h3>SD Negeri 02 Harapan</h3></div></div>
-      <div class="folio-item reveal"><div class="folio-thumb f5">🏠</div><div class="folio-info"><span>Property</span><h3>Griya Asri Residence</h3></div></div>
-      <div class="folio-item reveal"><div class="folio-thumb f6">💼</div><div class="folio-info"><span>Personal Branding</span><h3>Portfolio Fotografer</h3></div></div>
-    </div>
-  </div>
-</section>
+<div class="modal" id="uploadModal"><div class="dialog"><div class="dialoghead"><h2>Upload file</h2><button class="close" onclick="closeModal('uploadModal')">✕</button></div><div class="field"><label>Nama file</label><input id="upTitle" maxlength="90" placeholder="Contoh: Paket texture Minecraft"></div><div class="field"><label>Kategori</label><select id="upCategory"><option>Aplikasi</option><option>Game</option><option>Musik</option><option>Video</option><option>Lainnya</option></select></div><div class="field"><label>Deskripsi</label><textarea id="upDesc" maxlength="1200" placeholder="Jelaskan isi file..."></textarea></div><div class="field"><label>File utama (maks. 50 MB)</label><input id="upFile" type="file"></div><div class="field"><label>Foto galeri / sampul (opsional)</label><input id="upGallery" type="file" accept="image/png,image/jpeg,image/webp" multiple></div><p class="small muted">Pratinjau hanya menampilkan foto galeri. Isi ZIP tidak akan dibuka.</p><button class="primary" style="width:100%" onclick="uploadFile()">Upload sekarang</button></div></div>
+<div class="modal" id="detailModal"><div class="dialog"><div class="dialoghead"><h2>Detail file</h2><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailBody"></div></div></div><div class="toast" id="toast"></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-<!-- TESTIMONI -->
-<section id="testimoni">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Testimoni</span>
-      <h2>Kata Mereka Tentang Kami</h2>
-      <p>Kepuasan klien adalah prioritas utama Edo Store Website.</p>
-    </div>
-    <div class="tst-grid">
-      <div class="tst reveal"><div class="stars">★★★★★</div><p>"Awalnya gak percaya ada yang gratisan. Ternyata beneran gratis, revisi 2x, dan hasilnya rapi banget. Recommended!"</p><div class="who"><div class="avatar">RA</div><div><b>Rina Amelia</b><small>Owner Hijab Store</small></div></div></div>
-      <div class="tst reveal"><div class="stars">★★★★★</div><p>"Prosesnya cepat banget, baru 4 hari website toko saya udah jadi dan langsung bisa dipakai jualan. Gratis lagi!"</p><div class="who"><div class="avatar">BP</div><div><b>Budi Prakoso</b><small>UMKM Kopi</small></div></div></div>
-      <div class="tst reveal"><div class="stars">★★★★★</div><p>"Gratis tapi kualitasnya premium. Update konten cuma Rp 10.000, murah banget. Website sekolah kami jadi profesional."</p><div class="who"><div class="avatar">SW</div><div><b>Siti Wulandari</b><small>Guru &amp; Operator Sekolah</small></div></div></div>
-    </div>
-  </div>
-</section>
+const SUPABASE_URL='https://rymhfesdytrmdxpyvakc.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_yeaGVbDkEvJ831Rk_Ch9oQ_mON9kh7i';
+const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const EMAIL_DOMAIN='@exaryn.local';
+const categories=['Semua','Aplikasi','Game','Musik','Video','Lainnya'];
+let activeCategory='Semua',currentUser=null,currentProfile=null,filesCache=[];
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">FAQ</span>
-      <h2>Pertanyaan yang Sering Ditanyakan</h2>
-      <p>Belum ketemu jawabannya? Langsung tanya via WhatsApp ya.</p>
-    </div>
-    <div class="faq-list">
-      <div class="faq reveal"><button class="faq-q">Apakah benar 100% gratis? <i>+</i></button><div class="faq-a"><p>Benar. Semua paket pembuatan website gratis, tanpa biaya tersembunyi. Kamu cukup chat via WhatsApp untuk order.</p></div></div>
-      <div class="faq reveal"><button class="faq-q">Berapa kali revisi yang didapat? <i>+</i></button><div class="faq-a"><p>Setiap paket mendapatkan <strong>revisi 2×</strong> gratis. Kami pastikan hasil akhir sesuai keinginan kamu sebelum website di-launching.</p></div></div>
-      <div class="faq reveal"><button class="faq-q">Berapa biaya update website? <i>+</i></button><div class="faq-a"><p>Update konten website setelah jadi dikenakan biaya <strong>Rp 10.000</strong> per update. Sangat murah dan terjangkau.</p></div></div>
-      <div class="faq reveal"><button class="faq-q">Berapa lama proses pembuatan website? <i>+</i></button><div class="faq-a"><p>Untuk landing page biasanya 2–4 hari kerja, company profile 4–7 hari, dan toko online/custom 1–2 minggu tergantung kompleksitas.</p></div></div>
-      <div class="faq reveal"><button class="faq-q">Apakah sudah termasuk domain dan hosting? <i>+</i></button><div class="faq-a"><p>Ya, semua paket sudah termasuk domain dan hosting gratis.</p></div></div>
-      <div class="faq reveal"><button class="faq-q">Setelah website jadi, saya bisa update sendiri? <i>+</i></button><div class="faq-a"><p>Bisa. Kami berikan panduan pengelolaan, dan untuk paket tertentu kamu akan mendapat dashboard admin. Atau bisa minta kami update dengan biaya Rp 10.000.</p></div></div>
-    </div>
-  </div>
-</section>
+const seed=[
+{id:'seed1',title:'ADD ON MINECRAFT 10+ BY EDO',category:'Game',description:'Paket add-on Minecraft. File diunduh melalui MediaFire.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'https://www.mediafire.com/file/e69gne2tn7u09pd/ADD_ON_MINECRAFT_10%252B.zip/file?dkey=f1h01qla5kv&r=1131',gallery:[]},
+{id:'seed2',title:'MEME PACK BY BIGSHOT',category:'Lainnya',description:'Meme pack. Tautan unduhan belum ditambahkan.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'',gallery:[]},
+{id:'seed3',title:'UNTUK BELAJAR',category:'Lainnya',description:'Paket file untuk belajar. File diunduh melalui MediaFire.',author_name:'EXARYN',author_tag:'@exaryn',downloads:0,created_at:'2026-01-01',external_url:'https://www.mediafire.com/file/dd63at5uu5yakyd/untuk_belajar.zip/file?dkey=8w9g2olkurc&r=421',gallery:[]}
+];
 
-<!-- KONTAK -->
-<section id="kontak">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <h2>Siap Punya Website Impian Kamu?</h2>
-      <p>100% gratis, revisi 2×, update hanya Rp 10.000. Konsultasi gratis, tanpa kewajiban order. Ceritakan kebutuhan kamu dan kami beri solusi terbaiknya.</p>
-      <a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20website%20GRATIS." target="_blank" class="btn btn-wa">💬 Chat via WhatsApp Sekarang</a>
-    </div>
-    <div class="contact-grid">
-      <div class="info-card reveal">
-        <div class="info-row"><div class="ico">📱</div><div><b>WhatsApp</b><span>+62 878-9488-2640</span></div></div>
-        <div class="info-row"><div class="ico">✉️</div><div><b>Email</b><span>edostorewebsite@gmail.com</span></div></div>
-        <div class="info-row"><div class="ico">🕘</div><div><b>Jam Operasional</b><span>Senin – Sabtu, 08.00 – 21.00 WIB</span></div></div>
-        <div class="info-row"><div class="ico">📍</div><div><b>Lokasi</b><span>Indonesia (Online / Remote)</span></div></div>
-      </div>
-      <div class="form-card reveal">
-        <form id="orderForm">
-          <div class="field"><label for="nama">Nama Lengkap</label><input type="text" id="nama" placeholder="Contoh: Edo Pratama" required></div>
-          <div class="field"><label for="paket">Pilih Paket (Semua Gratis)</label>
-            <select id="paket" required>
-              <option value="">— Pilih paket —</option>
-              <option>Landing Page (Gratis)</option>
-              <option>Company Profile (Gratis)</option>
-              <option>Toko Online (Gratis)</option>
-              <option>Belum tahu, mau konsultasi dulu</option>
-            </select>
-          </div>
-          <div class="field"><label for="pesan">Kebutuhan Website</label><textarea id="pesan" placeholder="Ceritakan singkat jenis website yang diinginkan..." required></textarea></div>
-          <button type="submit" class="btn btn-wa" style="width:100%">Order Gratis via WhatsApp</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>$('toast').style.display='none',3500)}
+function modal(id,on=true){$(id).classList.toggle('show',on)}
+window.closeModal=id=>modal(id,false);
 
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a href="#home" class="logo"><div class="logo-mark">E</div><div>Edo <span>Store</span> Website</div></a>
-        <p>Jasa pembuatan website profesional, cepat, dan 100% gratis. Revisi 2×, update website hanya Rp 10.000. Untuk UMKM, bisnis, sekolah, dan personal branding di seluruh Indonesia.</p>
-      </div>
-      <div>
-        <h4>Navigasi</h4>
-        <ul>
-          <li><a href="#layanan">Layanan</a></li>
-          <li><a href="#harga">Paket Gratis</a></li>
-          <li><a href="#portofolio">Portofolio</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Hubungi</h4>
-        <ul>
-          <li><a href="https://wa.me/6287894882640" target="_blank">WhatsApp</a></li>
-          <li><a href="mailto:edostorewebsite@gmail.com">Email</a></li>
-          <li><a href="#kontak">Form Order</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year"></span> <b>Edo Store Website</b>. All rights reserved.</span>
-      <span>Dibuat dengan ❤️ di Indonesia</span>
-    </div>
-  </div>
-</footer>
+function drawTabs(){
+  $('tabs').innerHTML=categories.map(c=>`<button class="tab ${c===activeCategory?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;drawTabs();renderFiles()})
+}
 
-<a href="https://wa.me/6287894882640?text=Halo%20Edo%20Store%20Website%2C%20saya%20mau%20order%20website%20GRATIS." target="_blank" class="fab" aria-label="Chat WhatsApp">💬</a>
+async function loadFiles(){
+  const {data,error}=await sb.from('files')
+    .select('id,title,category,description,storage_path,external_url,gallery,downloads,created_at,owner_id,profiles(display_name,nametag,avatar_url)')
+    .eq('status','approved').order('created_at',{ascending:false}).limit(100);
+  if(error){console.error(error);filesCache=seed;return}
+  const real=(data||[]).map(f=>({...f,author_name:f.profiles?.display_name||'Pengguna',author_tag:f.profiles?.nametag||'@user',author_avatar:f.profiles?.avatar_url||''}));
+  filesCache=[...real,...seed];
+}
 
-<script>
-const WA_NUMBER = "6287894882640";
-document.getElementById("year").textContent = new Date().getFullYear();
+function fileImage(f){return f.gallery?.[0]||f.author_avatar||''}
 
-const header = document.getElementById("header");
-window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 30));
+window.renderFiles=()=>{
+  const q=$('search').value.toLowerCase().trim();
+  const arr=filesCache.filter(f=>(activeCategory==='Semua'||f.category===activeCategory)&&(`${f.title} ${f.description} ${f.author_name} ${f.author_tag}`).toLowerCase().includes(q));
+  $('fileCount').textContent=`${arr.length} file`;
+  $('listTitle').textContent=activeCategory==='Semua'?'File terbaru':activeCategory;
+  $('fileGrid').innerHTML=arr.length?arr.map(f=>`<article class="filecard" data-id="${esc(f.id)}"><div class="thumb">${fileImage(f)?`<img src="${esc(fileImage(f))}" alt="">`:`<div class="emoji">${f.category==='Game'?'🎮':f.category==='Aplikasi'?'📱':f.category==='Musik'?'🎵':f.category==='Video'?'🎬':'📁'}</div>`}</div><div class="fileinfo"><div class="filetitle">${esc(f.title)}</div><div class="meta">${esc(f.author_name)} · ${Number(f.downloads||0)} unduhan</div><span class="pill">${esc(f.category)}</span></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Belum ada file pada kategori ini.</div>';
+  $('fileGrid').querySelectorAll('.filecard').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));
+};
 
-const burger = document.getElementById("burger");
-const mobileMenu = document.getElementById("mobileMenu");
-burger.addEventListener("click", () => {
-  burger.classList.toggle("active");
-  mobileMenu.classList.toggle("open");
-});
-mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  burger.classList.remove("active");
-  mobileMenu.classList.remove("open");
-}));
+window.openAuth=()=>{if(currentUser){showProfile();return}switchAuth('magic');modal('authModal')};
 
-document.querySelectorAll(".faq-q").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const item = btn.parentElement;
-    const answer = item.querySelector(".faq-a");
-    const isOpen = item.classList.contains("open");
-    document.querySelectorAll(".faq").forEach(f => {
-      f.classList.remove("open");
-      f.querySelector(".faq-a").style.maxHeight = null;
+window.switchAuth=mode=>{
+  $('magicForm').classList.toggle('hidden',mode!=='magic');
+  $('loginForm').classList.toggle('hidden',mode!=='login');
+  $('registerForm').classList.toggle('hidden',mode!=='register');
+  $('authTitle').textContent = mode==='magic' ? 'Login Tanpa Password' : mode==='login' ? 'Masuk EXARYN' : 'Daftar EXARYN';
+};
+
+// --- FUNGSI LOGIN MAGIC LINK ---
+window.loginWithMagicLink = async () => {
+  const email = $('magicEmail').value.trim();
+  if(!email || !email.includes('@')) { toast('Masukkan alamat email yang valid.'); return; }
+  
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = 'Mengirim...'; btn.disabled = true;
+
+  const { error } = await sb.auth.signInWithOtp({
+    email: email,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  
+  btn.textContent = originalText; btn.disabled = false;
+
+  if (error) {
+    toast('Gagal: ' + error.message);
+  } else {
+    toast('Link login telah dikirim! Silakan cek kotak masuk / folder spam email kamu.');
+    modal('authModal', false);
+  }
+};
+
+window.register=async()=>{
+  const name=$('regName').value.trim();
+  const tag=$('regTag').value.trim().replace(/^@/,'').toLowerCase();
+  const age=Number($('regAge').value);
+  const password=$('regPass').value;
+  const avatar=$('regAvatar').files[0];
+  if(name.length<2||!/^[a-z0-9_]{3,24}$/.test(tag)||!Number.isInteger(age)||age<13||age>99||password.length<8){
+    toast('Periksa nama, nametag, umur, dan kata sandi.');return;
+  }
+  if(avatar&&(!avatar.type.startsWith('image/')||avatar.size>3*1024*1024)){toast('Foto harus gambar ≤ 3 MB.');return}
+  try{
+    const {data,error}=await sb.auth.signUp({
+      email:`${tag}${EMAIL_DOMAIN}`,
+      password,
+      options:{data:{display_name:name,nametag:tag,age}}
     });
-    if (!isOpen) {
-      item.classList.add("open");
-      answer.style.maxHeight = answer.scrollHeight + "px";
+    if(error)throw new Error(error.message);
+    if(!data.session){
+      toast('Gagal mendaftar. Pastikan pengaturan "Confirm email" di Supabase sudah OFF.');
+      return;
     }
-  });
-});
-
-const io = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add("show"), i * 70);
-      io.unobserve(e.target);
+    await sb.auth.setSession(data.session);
+    await syncUser();
+    if(avatar&&currentUser){
+      const path=`${currentUser.id}/avatar-${Date.now()}.${avatar.name.split('.').pop()}`;
+      const up=await sb.storage.from('exaryn-files').upload(path,avatar,{upsert:true});
+      if(!up.error){
+        const pub=sb.storage.from('exaryn-files').getPublicUrl(path).data.publicUrl;
+        await sb.from('profiles').update({avatar_url:pub}).eq('id',currentUser.id);
+        await syncUser();
+      }
     }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    modal('authModal',false);toast('Akun dibuat. Selamat datang!');
+    await refresh();
+  }catch(e){toast(e.message||'Pendaftaran gagal.')}
+};
 
-document.getElementById("orderForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const nama = document.getElementById("nama").value.trim();
-  const paket = document.getElementById("paket").value;
-  const pesan = document.getElementById("pesan").value.trim();
-  const text =
-    `Halo Edo Store Website! 👋%0A%0A` +
-    `Saya ingin order pembuatan website GRATIS.%0A%0A` +
-    `*Nama:* ${encodeURIComponent(nama)}%0A` +
-    `*Paket:* ${encodeURIComponent(paket)}%0A` +
-    `*Kebutuhan:* ${encodeURIComponent(pesan)}%0A%0A` +
-    `Mohon info selengkapnya ya. Terima kasih!`;
-  window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
+window.login=async()=>{
+  const tag=$('loginTag').value.trim().replace(/^@/,'').toLowerCase();
+  const password=$('loginPass').value;
+  if(!tag||!password){toast('Isi nametag dan kata sandi.');return}
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email:`${tag}${EMAIL_DOMAIN}`,password});
+    if(error)throw new Error(error.message.includes('Invalid')?'Nametag atau kata sandi salah.':error.message);
+    await sb.auth.setSession(data.session);
+    await syncUser();
+    modal('authModal',false);toast('Berhasil masuk.');
+    await refresh();
+  }catch(e){toast(e.message||'Login gagal.')}
+};
+
+async function syncUser(){
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  if(user){
+    const {data}=await sb.from('profiles').select('id,display_name,nametag,avatar_url').eq('id',user.id).maybeSingle();
+    currentProfile=data;
+  }else currentProfile=null;
+}
+
+async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=null;updateHeader();toast('Berhasil keluar.');await refresh()}
+window.logout=logout;
+
+function updateHeader(){
+  $('authBtn').textContent=currentUser?(currentProfile?.nametag||currentUser.email?.split('@')[0]||'Profil'):'Masuk';
+  $('uploadBtn').classList.toggle('hidden',!currentUser);
+}
+window.openUpload=()=>{if(!currentUser){window.openAuth();toast('Masuk dulu untuk upload.');return}modal('uploadModal')};
+
+window.uploadFile=async()=>{
+  if(!currentUser){window.openAuth();return}
+  const title=$('upTitle').value.trim();
+  const category=$('upCategory').value;
+  const desc=$('upDesc').value.trim();
+  const file=$('upFile').files[0];
+  const pics=[...$('upGallery').files];
+  if(!title||!file){toast('Isi nama file dan pilih file utama.');return}
+  if(file.size>50*1024*1024){toast('Ukuran file maksimal 50 MB.');return}
+  if(pics.length>8||pics.some(p=>!p.type.startsWith('image/')||p.size>3*1024*1024)){toast('Galeri maks 8 gambar, masing-masing 3 MB.');return}
+  try{
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const path=`${currentUser.id}/${crypto.randomUUID()}-${safe}`;
+    const up=await sb.storage.from('exaryn-files').upload(path,file,{upsert:false});
+    if(up.error)throw up.error;
+    const gallery=[];
+    for(const p of pics){
+      const pp=`${currentUser.id}/gallery-${crypto.randomUUID()}-${p.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const u=await sb.storage.from('exaryn-files').upload(pp,p);
+      if(u.error)throw u.error;
+      gallery.push(sb.storage.from('exaryn-files').getPublicUrl(pp).data.publicUrl);
+    }
+    const {error}=await sb.from('files').insert({owner_id:currentUser.id,title,category,description:desc,storage_path:path,gallery,status:'pending'});
+    if(error)throw error;
+    modal('uploadModal',false);
+    toast('Upload terkirim dan menunggu moderasi.');
+    ['upTitle','upDesc','upFile','upGallery'].forEach(id=>$(id).value='');
+    await refresh();
+  }catch(e){toast(e.message||'Upload gagal.')}
+};
+
+window.openDetail=async(id)=>{
+  const f=filesCache.find(x=>x.id===id);if(!f)return;
+  const pics=f.gallery||[];
+  const isMine=currentUser&&f.owner_id===currentUser.id;
+  const ownerBtn=isMine?`<button class="danger" onclick="deleteOwnFile('${esc(f.id)}')">Hapus file</button>`:'';
+  let url=f.external_url||'';
+  if(!url&&f.storage_path)url=sb.storage.from('exaryn-files').getPublicUrl(f.storage_path).data.publicUrl;
+  $('detailBody').innerHTML=`
+    <h3>${esc(f.title)}</h3><span class="pill">${esc(f.category)}</span>
+    <p class="muted">Diunggah oleh <a href="#" id="ownerLink">${esc(f.author_name)} (${esc(f.author_tag)})</a> · ${Number(f.downloads||0)} unduhan</p>
+    <p>${esc(f.description||'Tidak ada deskripsi.')}</p>
+    ${pics.length?`<div class="gallery">${pics.map(p=>`<img src="${esc(p)}" alt="Pratinjau" onclick="window.open('${esc(p)}','_blank')">`).join('')}</div>`:''}
+    <div class="row" style="margin-top:16px">
+      <button class="primary" id="downloadBtn" ${url?'':'disabled'}>⬇ Unduh file</button>${ownerBtn}
+    </div>
+    ${!url?'<p class="small muted">Tautan unduhan belum tersedia.</p>':''}`;
+  $('ownerLink').onclick=e=>{e.preventDefault();showPublicProfile(f.owner_id,f.author_name,f.author_tag,f.author_avatar)};
+  $('downloadBtn').onclick=async()=>{
+    if(!url)return;
+    if(!String(f.id).startsWith('seed')) await sb.rpc('increment_file_download',{file_id:f.id});
+    window.open(url,'_blank','noopener');
+    f.downloads=Number(f.downloads||0)+1;renderFiles();
+  };
+  modal('detailModal');
+};
+
+window.deleteOwnFile=async id=>{
+  if(!confirm('Hapus file ini?'))return;
+  const f=filesCache.find(x=>x.id===id);
+  if(!f||f.owner_id!==currentUser?.id)return;
+  if(f.storage_path) await sb.storage.from('exaryn-files').remove([f.storage_path]);
+  const {error}=await sb.from('files').delete().eq('id',id);
+  if(error){toast(error.message);return}
+  window.closeModal('detailModal');toast('File dihapus.');await refresh();
+};
+
+async function showPublicProfile(uid,name,tag,avatar){
+  if(!uid){toast('File contoh — profil tidak tersedia.');return}
+  const {data:items}=await sb.from('files').select('id,title,category,downloads,gallery').eq('owner_id',uid).eq('status','approved').order('created_at',{ascending:false});
+  const total=(items||[]).reduce((n,x)=>n+Number(x.downloads||0),0);
+  $('page').classList.remove('hidden');$('fileGrid').classList.add('hidden');$('tabs').classList.add('hidden');
+  $('page').innerHTML=`<div class="panel"><button class="plain" onclick="backHome()">← Kembali</button>
+    <div class="profilehead" style="margin-top:15px">
+      ${avatar?`<img class="avatar" src="${esc(avatar)}">`:`<div class="avatar">${esc((name||'?')[0])}</div>`}
+      <div><h2 style="margin:0">${esc(name)}</h2><div class="muted">${esc(tag)}</div></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <div class="stat"><b>${(items||[]).length}</b><span class="muted small">File</span></div>
+      <div class="stat"><b>${total}</b><span class="muted small">Total unduhan</span></div>
+    </div></div>
+    <h3>File dari ${esc(name)}</h3>
+    <div class="grid">${(items||[]).map(f=>`<article class="filecard" onclick="openDetail('${f.id}')"><div class="thumb">${f.gallery?.[0]?`<img src="${esc(f.gallery[0])}">`:'<div class="emoji">📁</div>'}</div><div class="fileinfo"><div class="filetitle">${esc(f.title)}</div><div class="meta">${esc(f.category)} · ${f.downloads} unduhan</div></div></article>`).join('')||'<div class="empty">Belum ada file publik.</div>'}</div>`;
+  window.scrollTo(0,0);
+}
+
+async function showProfile(){
+  if(!currentUser)return window.openAuth();
+  await syncUser();
+  const {data:items}=await sb.from('files').select('id,title,status,downloads').eq('owner_id',currentUser.id).order('created_at',{ascending:false});
+  const approved=(items||[]).filter(x=>x.status==='approved');
+  const total=approved.reduce((n,x)=>n+Number(x.downloads||0),0);
+  $('page').classList.remove('hidden');$('fileGrid').classList.add('hidden');$('tabs').classList.add('hidden');
+  $('page').innerHTML=`<div class="panel">
+    <div class="row" style="justify-content:space-between"><h2>Profil saya</h2><button class="plain" onclick="logout()">Keluar</button></div>
+    <div class="profilehead">
+      ${currentProfile?.avatar_url?`<img class="avatar" src="${esc(currentProfile.avatar_url)}">`:`<div class="avatar">${esc((currentProfile?.display_name||currentUser?.email||'?')[0])}</div>`}
+      <div><b>${esc(currentProfile?.display_name || currentUser?.email?.split('@')[0] || 'User')}</b><div class="muted">@${esc(currentProfile?.nametag || currentUser?.email?.split('@')[0] || 'user')}</div></div>
+    </div>
+    <div class="row" style="margin-top:15px">
+      <div class="stat"><b>${approved.length}</b><span class="muted small">Disetujui</span></div>
+      <div class="stat"><b>${total}</b><span class="muted small">Unduhan</span></div>
+      <div class="stat"><b>${(items||[]).filter(x=>x.status==='pending').length}</b><span class="muted small">Menunggu</span></div>
+    </div></div>
+    <h3>File saya</h3>
+    <div class="panel">${(items||[]).map(f=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(f.title)}</b> <span class="pill">${esc(f.status)}</span><div class="meta">${f.downloads} unduhan</div></div>`).join('')||'<p class="muted">Belum ada upload.</p>'}</div>`;
+  window.scrollTo(0,0);
+}
+
+window.backHome=()=>{$('page').classList.add('hidden');$('fileGrid').classList.remove('hidden');$('tabs').classList.remove('hidden');renderFiles()};
+window.showAbout=()=>alert('EXARYN adalah tempat berbagi file. File yang diunggah pengguna menunggu moderasi sebelum tampil publik.');
+window.showPrivacy=()=>alert('Nametag dan nama tampil di profil publik. Umur, kata sandi, dan data autentikasi tidak ditampilkan.');
+window.reportSite=()=>{const m=prompt('Jelaskan file/konten yang ingin dilaporkan:');if(m)alert('Terima kasih. Kirim laporan ke pengelola situs melalui kontak resmi.')};
+
+async function refresh(){await syncUser();await loadFiles();updateHeader();renderFiles()}
+drawTabs();
+refresh();
+
+// Menangani redirect setelah user klik link dari email
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session) {
+    toast('Berhasil masuk via Link Email!');
+  }
+  syncUser().then(updateHeader);
 });
 </script>
-</body>
-</html>
+</body></html>
